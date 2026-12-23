@@ -1,6 +1,7 @@
 import asyncio
 import os
 import subprocess
+import shutil
 from pathlib import Path
 
 import serve
@@ -78,6 +79,8 @@ Requirements:
 
 async def main():
     session = FakeSession()
+    session.workdir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2("tests/fixtures/sensor_data.csv", session.workdir / "sensor_data.csv")
 
     print("Starting local PLE simulation...")
     print("Model:", serve.MODEL)

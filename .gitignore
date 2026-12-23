@@ -229,3 +229,24 @@ local.env
 # Python virtual environments and cache
 .venv/
 __pycache__/
+
+# Additional secret protection
+.env.*
+*.pem
+*.key
+credentials/
+secrets/
+
+# Local datasets
+/ple/
+/ple-dataset/
+
+# Additional caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+hf_cache/
+
+# IDE files
+.idea/
+.vscode/
